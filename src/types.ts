@@ -9,6 +9,7 @@ export interface Speaker {
   matchingLetter: string;
   transcript: string;
   accent: string;
+  gender?: 'male' | 'female';
 }
 
 export interface MatchingTaskItem {

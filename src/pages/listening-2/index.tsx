@@ -71,6 +71,7 @@ export default function ListeningTwoPage() {
       setActiveSpeakerVoice(speakerId);
       speakText(speakerObj.transcript, {
         lang: speakerId === 'zainab' ? 'en-US' : speakerId === 'femi' ? 'en-NG' : 'en-GB',
+        gender: speakerObj.gender,
         onEnd: () => setActiveSpeakerVoice(null),
         onStart: () => setActiveSpeakerVoice(speakerId),
       });

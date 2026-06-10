@@ -61,8 +61,10 @@ export default function ListeningOnePage() {
       setActiveVoiceSpeaker(null);
     } else {
       setActiveVoiceSpeaker(speakerId);
+      const speakerData = SPEAKERS.find(s => s.id === speakerId);
       speakText(text, {
         lang: speakerId === 'zainab' ? 'en-US' : speakerId === 'femi' ? 'en-NG' : 'en-GB',
+        gender: speakerData?.gender,
         onEnd: () => setActiveVoiceSpeaker(null),
         onStart: () => setActiveVoiceSpeaker(speakerId),
       });
@@ -75,10 +77,10 @@ export default function ListeningOnePage() {
 
   // Option dictionary for matching:
   const MATCH_OPTIONS = [
-    { key: 'a', label: 'a) "I felt uncomfortable because people didn’t want to talk to me."' },
-    { key: 'b', label: 'b) "People are always looking at me, and I’m often alone."' },
-    { key: 'c', label: 'c) "The biggest problem for me was connected to my language skills."' },
-    { key: 'd', label: 'd) "I received a lot of support and felt welcomed overall."' },
+    { key: 'a', label: 'a) "I hope things will get better, but right now it just feels lonely, to be honest."' },
+    { key: 'b', label: 'b) "The absolute worst part is during lunch breaks. I always end up sitting alone, pretending to be busy on my phone."' },
+    { key: 'c', label: 'c) "I didn\'t speak English very well, and everything was new and strange."' },
+    { key: 'd', label: 'd) "The teachers were really welcoming, and they have this buddy system."' },
   ];
 
   const correctAnswers: Record<string, string> = {

@@ -7,6 +7,7 @@ export const speakText = (
     rate?: number;
     pitch?: number;
     lang?: string;
+    gender?: 'male' | 'female';
     onStart?: () => void;
     onEnd?: () => void;
     onPause?: () => void;
@@ -26,14 +27,59 @@ export const speakText = (
   utterance.pitch = options?.pitch ?? 1.0;
   utterance.lang = options?.lang ?? 'en-GB'; // English accents preferred
 
-  // Try to find a high-quality English voice
+  // Try to find a high-quality English voice matching the requested gender if specified
   if (window.speechSynthesis.getVoices) {
     const voices = window.speechSynthesis.getVoices();
-    // Try to find British or American english
-    const enVoice = voices.find(v => v.lang === utterance.lang) || 
-                    voices.find(v => v.lang.startsWith('en-'));
-    if (enVoice) {
-      utterance.voice = enVoice;
+    const targetLang = utterance.lang.toLowerCase();
+    
+    // Filter by language first
+    let langVoices = voices.filter(v => v.lang.toLowerCase() === targetLang || v.lang.toLowerCase().startsWith(targetLang.split('-')[0]));
+    if (langVoices.length === 0) {
+      langVoices = voices.filter(v => v.lang.toLowerCase().startsWith('en'));
+    }
+    if (langVoices.length === 0) {
+      langVoices = voices;
+    }
+
+    if (langVoices.length > 0) {
+      let chosenVoice = langVoices[0];
+      
+      if (options?.gender) {
+        const isFemaleRequested = options.gender === 'female';
+        
+        // Define known female / male indicators
+        const femaleIndicators = ['samantha', 'zira', 'hazel', 'susan', 'tessa', 'moira', 'victoria', 'karen', 'fiona', 'veena', 'melina', 'elsa', 'natural female', 'female', 'woman', 'girl', 'curie', 'siri', 'amelia', 'charlotte', 'emily', 'isabella', 'clara', 'google uk english female', 'google us english female'];
+        const maleIndicators = ['david', 'mark', 'george', 'daniel', 'ravi', 'richard', 'sean', 'james', 'thomas', 'robert', 'paul', 'charles', 'google uk english male', 'google us english male', 'natural male', 'male', 'man', 'boy', 'guy', 'stephen', 'microsoft david', 'microsoft mark'];
+
+        const matchedGenderVoices = langVoices.filter(v => {
+          const nameLower = v.name.toLowerCase();
+          if (isFemaleRequested) {
+            // Check if name has female indicators, and doesn't match male ones to be safe
+            const hasFemale = femaleIndicators.some(ind => nameLower.includes(ind));
+            const hasMale = maleIndicators.some(ind => nameLower.includes(ind));
+            return hasFemale || (!hasMale && nameLower.includes('female'));
+          } else {
+            const hasMale = maleIndicators.some(ind => nameLower.includes(ind));
+            const hasFemale = femaleIndicators.some(ind => nameLower.includes(ind));
+            return hasMale || (!hasFemale && nameLower.includes('male'));
+          }
+        });
+
+        if (matchedGenderVoices.length > 0) {
+          // Prefer voices matching the specific country code first if available
+          const exactCountryMatch = matchedGenderVoices.find(v => v.lang.toLowerCase() === targetLang);
+          chosenVoice = exactCountryMatch || matchedGenderVoices[0];
+        } else {
+          // If no gender voice matches, fallback to exact language matches
+          const exactCountryMatch = langVoices.find(v => v.lang.toLowerCase() === targetLang);
+          chosenVoice = exactCountryMatch || langVoices[0];
+        }
+      } else {
+        const exactCountryMatch = langVoices.find(v => v.lang.toLowerCase() === targetLang);
+        chosenVoice = exactCountryMatch || langVoices[0];
+      }
+
+      utterance.voice = chosenVoice;
     }
   }
 

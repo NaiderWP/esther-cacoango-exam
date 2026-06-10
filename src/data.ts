@@ -7,11 +7,12 @@ export const SPEAKERS: Speaker[] = [
     expression: 'Feeling anxious but determined',
     avatarColor: 'bg-teal-500',
     difficultyClass: 'Medium',
-    description: 'An international student who moved to a new country and faces language barriers but excels in mathematics.',
-    quote: 'The biggest problem for me was connected to my language skills.',
+    description: 'An international student who moved to a new country as a refugee and faces language barriers but enjoys maths.',
+    quote: "I didn't speak English very well, and everything was new and strange.",
     matchingLetter: 'c',
-    transcript: 'The biggest problem for me was connected to my language skills. I found it difficult to communicate in English. But I enjoyed maths more than other subjects because maths concepts are the same everywhere. My relationship with Georgia made a huge difference. Georgia helped me make friends and improve my English.',
-    accent: 'Anxious, soft spoken, language difficulties, math enthusiast'
+    transcript: "I know starting a new school is never easy, but for me it was really hard. I came to this country as a refugee, so things were already difficult. I didn't speak English very well, and everything was new and strange – the town, the buildings, the food. Everything was different. In the beginning, I felt completely alone. I couldn't understand what anyone was saying, and they couldn't even say my name right. The only subject I liked was maths, because it was the same. It was a relief to see that 4 times 7 is 28 in English too! Also, I met my friend Georgia. She started chatting to me at break and she made communicating in English like a fun game. She invited me to some social events with her friends, so that really helped. Having a friend has made a big difference. Now I speak English much better, and I don't feel so left out. I still miss my old home, but I like it more here now.",
+    accent: 'Anxious, soft spoken, language difficulties, math enthusiast',
+    gender: 'female'
   },
   {
     id: 'femi',
@@ -20,10 +21,11 @@ export const SPEAKERS: Speaker[] = [
     avatarColor: 'bg-amber-500',
     difficultyClass: 'Hard',
     description: 'Felt uncomfortable because people already had tight-knit friendship groups and didn\'t seem to want to integrate him.',
-    quote: 'I felt uncomfortable because people didn’t want to talk to me.',
+    quote: "I hope things will get better, but right now it just feels lonely, to be honest.",
     matchingLetter: 'a',
-    transcript: 'I felt uncomfortable because people didn’t want to talk to me. The school was much larger, and students already had friendship groups. When I try to talk to my classmates, I feel alone because the conversations are about shared experiences. I tried to sit with different groups outside of class to feel less lonely.',
-    accent: 'Frustrated, introverted, trying hard but feeling isolated'
+    transcript: "I've moved schools loads of times because of my dad's job. I'm quite confident, so it was always easy for me to fit in before. But this time it was really different. This school is much, much bigger than the last one, and it feels like everyone already has their friendship group. And they kind of stick together. No one really talks to me or tries to get to know me. It's like, when I try to join conversations, it all feels a bit weird because I don't know what they're talking about. They're always talking about things they've done together in the past or things that happened at school last year. I've tried sitting with different people at lunch and during break times, but I always get the same awkward feeling. I hope things will get better, but right now it just feels lonely, to be honest.",
+    accent: 'Frustrated, introverted, trying hard but feeling isolated',
+    gender: 'male'
   },
   {
     id: 'hanna',
@@ -32,10 +34,11 @@ export const SPEAKERS: Speaker[] = [
     avatarColor: 'bg-emerald-500',
     difficultyClass: 'Easy',
     description: 'Received strong support through the student buddy system and feels welcomed overall, although some social inside jokes remain hard to follow.',
-    quote: 'I received a lot of support and felt welcomed overall.',
+    quote: "The teachers were really welcoming, and they have this buddy system.",
     matchingLetter: 'd',
-    transcript: 'I received a lot of support and felt welcomed overall, although I felt scared before starting. The buddy system helped me because it helped me understand where things are at school and made a new friend. However, I still find it difficult to understand the past funny stories my classmates share.',
-    accent: 'Pre-scared but now happy, grateful for the buddy system'
+    transcript: "I just started a new school and, I have to admit, I had a lot of nightmares before the first day! I guess the first day went better than expected though. The teachers were really welcoming, and they have this buddy system. It's for new kids starting school. The teachers match you with a 'buddy' who shows you where everything is. My buddy is Yumiko, and she showed me where the classrooms are, the library, the sports field, the canteen and the disabled toilets. And she introduced me to her friends, so now we sit together at lunch. So that's really nice. But, yeah, sometimes I feel out of place when everyone talks about things they did last year or inside jokes that I don't understand. But I try to remind myself that I'm still new, and these things take time.",
+    accent: 'Pre-scared but now happy, grateful for the buddy system',
+    gender: 'female'
   },
   {
     id: 'adam',
@@ -43,19 +46,20 @@ export const SPEAKERS: Speaker[] = [
     expression: 'Judged and stared at',
     avatarColor: 'bg-rose-500',
     difficultyClass: 'Hard',
-    description: 'Stands out because of his unique clothing style and hair, leading classmates to look or judge, causing him to withdrawal to his phone.',
-    quote: 'People are always looking at me, and I’m often alone.',
+    description: 'Stands out because of his unique clothing style and hair, leading classmates to look or judge, causing him to withdraw to his phone.',
+    quote: "The absolute worst part is during lunch breaks. I always end up sitting alone, pretending to be busy on my phone.",
     matchingLetter: 'b',
-    transcript: 'People are always looking at me, and I’m often alone. The students look at me because of my style, which makes me feel uncomfortable. During lunch breaks, I focus on my phone to stop feeling left out. I really miss my old school because people there didn’t judge my clothes and hair.',
-    accent: 'Alternative style, self-conscious, screen-refuged, nostalgic'
+    transcript: "I'm having a really tough time because I just moved to a new school. I really loved my old school. Everyone was more, sort of, open-minded there. But here it feels like everyone is always staring at me. Maybe it's because I look kind of different. I've got lots of piercings and I dye my hair different colours and sometimes I wear make-up. It's just my style, you know? At my old school, I had a close group of friends, and they totally accepted me for who I am and how I look. We did everything together. But here I feel like I can't be myself. I try to make conversation, but nothing seems to work. The absolute worst part is during lunch breaks. I always end up sitting alone, pretending to be busy on my phone. I want to make friends, but I don't know where to start.",
+    accent: 'Alternative style, self-conscious, screen-refuged, nostalgic',
+    gender: 'male'
   }
 ];
 
 export const MATCHING_ITEMS: MatchingTaskItem[] = [
-  { id: '1', speakerId: 'femi', speakerName: 'Femi', statement: 'I felt uncomfortable because people didn’t want to talk to me.', letter: 'a' },
-  { id: '2', speakerId: 'adam', speakerName: 'Adam', statement: 'People are always looking at me, and I’m often alone.', letter: 'b' },
-  { id: '3', speakerId: 'zainab', speakerName: 'Zainab', statement: 'The biggest problem for me was connected to my language skills.', letter: 'c' },
-  { id: '4', speakerId: 'hanna', speakerName: 'Hanna', statement: 'I received a lot of support and felt welcomed overall.', letter: 'd' }
+  { id: '1', speakerId: 'femi', speakerName: 'Femi', statement: "I hope things will get better, but right now it just feels lonely, to be honest.", letter: 'a' },
+  { id: '2', speakerId: 'adam', speakerName: 'Adam', statement: "The absolute worst part is during lunch breaks. I always end up sitting alone, pretending to be busy on my phone.", letter: 'b' },
+  { id: '3', speakerId: 'zainab', speakerName: 'Zainab', statement: "I didn't speak English very well, and everything was new and strange.", letter: 'c' },
+  { id: '4', speakerId: 'hanna', speakerName: 'Hanna', statement: "The teachers were really welcoming, and they have this buddy system.", letter: 'd' }
 ];
 
 export const VOCABULARY_WORDS: VocabularyWord[] = [
@@ -103,7 +107,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'People didn’t know her name.'
     ],
     correctAnswerIndex: 0,
-    explanation: 'Zainab shares: "The biggest problem for me was connected to my language skills. I found it difficult to communicate in English."'
+    explanation: 'Zainab shares: "I didn\'t speak English very well, and everything was new and strange – the town, the buildings, the food. Everything was different. In the beginning, I felt completely alone."'
   },
   {
     id: 'z2',
@@ -116,7 +120,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'It was her favourite subject at her old school.'
     ],
     correctAnswerIndex: 1,
-    explanation: 'Zainab shares: "But I enjoyed maths more than other subjects because maths concepts are the same everywhere."'
+    explanation: 'Zainab shares: "The only subject I liked was maths, because it was the same. It was a relief to see that 4 times 7 is 28 in English too!"'
   },
   {
     id: 'z3',
@@ -129,7 +133,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'Georgia gave her English lessons.'
     ],
     correctAnswerIndex: 1,
-    explanation: 'Zainab shares: "Georgia helped me make friends and improve my English."'
+    explanation: 'Zainab shares: "Also, I met my friend Georgia. She started chatting to me at break and she made communicating in English like a fun game. She invited me to some social events with her friends..."'
   },
   // Speaker 2: Femi
   {
@@ -143,7 +147,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'The school was much larger, and students already had friendship groups.'
     ],
     correctAnswerIndex: 3,
-    explanation: 'Femi shares: "The school was much larger, and students already had friendship groups."'
+    explanation: 'Femi shares: "This school is much, much bigger than the last one, and it feels like everyone already has their friendship group."'
   },
   {
     id: 'f2',
@@ -156,7 +160,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'He feels sad because they make jokes about him.'
     ],
     correctAnswerIndex: 2,
-    explanation: 'Femi shares: "When I try to talk to my classmates, I feel alone because conversations are about shared experiences."'
+    explanation: 'Femi shares: "when I try to join conversations, it all feels a bit weird because I don\'t know what they\'re talking about. They\'re always talking about things they\'ve done together in the past..."'
   },
   {
     id: 'f3',
@@ -169,7 +173,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'He added his classmates on social media.'
     ],
     correctAnswerIndex: 2,
-    explanation: 'Femi shares: "I tried to sit with different groups outside of class to feel less lonely."'
+    explanation: 'Femi shares: "I\'ve tried sitting with different people at lunch and during break times, but I always get the same awkward feeling."'
   },
   // Speaker 3: Hanna
   {
@@ -183,7 +187,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'She felt scared.'
     ],
     correctAnswerIndex: 3,
-    explanation: 'Hanna shares: "I felt scared before starting."'
+    explanation: 'Hanna shares: "I just started a new school and, I have to admit, I had a lot of nightmares before the first day!"'
   },
   {
     id: 'h2',
@@ -196,7 +200,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'It helped her to get to know the teachers.'
     ],
     correctAnswerIndex: 1,
-    explanation: 'Hanna shares: "The buddy system helped me because it helped me understand where things are at school and made a new friend."'
+    explanation: 'Hanna shares: "The teachers match you with a \'buddy\' who shows you where everything is. My buddy is Yumiko, and she showed me... And she introduced me to her friends, so now we sit together..."'
   },
   {
     id: 'h3',
@@ -209,7 +213,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'Participating in sports activities with her classmates.'
     ],
     correctAnswerIndex: 0,
-    explanation: 'Hanna shares: "However, I still find it difficult to understand the past funny stories my classmates share."'
+    explanation: 'Hanna shares: "But, yeah, sometimes I feel out of place when everyone talks about things they did last year or inside jokes that I don\'t understand."'
   },
   // Speaker 4: Adam
   {
@@ -223,7 +227,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'The students look at him because of his style.'
     ],
     correctAnswerIndex: 3,
-    explanation: 'Adam shares: "The students look at me because of my style, which makes me feel uncomfortable."'
+    explanation: 'Adam shares: "here it feels like everyone is always staring at me. Maybe it\'s because I look kind of different. I\'ve got lots of piercings and I dye my hair different colours..."'
   },
   {
     id: 'a2',
@@ -236,7 +240,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'He talks to teachers about how to make friends.'
     ],
     correctAnswerIndex: 2,
-    explanation: 'Adam shares: "During lunch breaks, I focus on my phone to stop feeling left out."'
+    explanation: 'Adam shares: "The absolute worst part is during lunch breaks. I always end up sitting alone, pretending to be busy on my phone."'
   },
   {
     id: 'a3',
@@ -249,7 +253,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'The smaller size of the school, which made it easier to meet people.'
     ],
     correctAnswerIndex: 0,
-    explanation: 'Adam shares: "I really miss my old school because people there didn’t judge my clothes and hair."'
+    explanation: 'Adam shares: "At my old school, I had a close group of friends, and they totally accepted me for who I am and how I look. We did everything together."'
   }
 ];
 
