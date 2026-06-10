@@ -1,0 +1,6 @@
+{
+  "name": "Starting School & Inclusion Activities",
+  "description": "Interactive virtual resources and digital activities for starting a new school, based on the B1+ ESL lesson plan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
