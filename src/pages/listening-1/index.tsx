@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from '../../components/Navbar';
+import LessonAudioPlayer from '../../components/LessonAudioPlayer';
 import { Headphones, Play, Pause, Square, AlertCircle, ArrowLeft, ArrowRight, Save, MessageSquareOff, MessageSquarePlus } from 'lucide-react';
 import { SPEAKERS, MATCHING_ITEMS } from '../../data';
 import { speakText, stopSpeaking, isSpeakingCurrently } from '../../utils/audioHelper';
@@ -144,11 +145,14 @@ export default function ListeningOnePage() {
             Listening Activity Instructions:
           </h3>
           <p className="text-sky-800 text-xs mt-1 leading-relaxed">
-            1. Tap the <strong>"Listen Monologue 🗣️"</strong> button on each speaker's card to hear them. You can show the transcript if you need assistance.<br />
+            1. Listen to the complete tracks using the <strong>Classroom Recorded Listening Track</strong> player below, or trigger individual recordings.<br />
             2. Match each speaker below to what they said (quotes a to d).<br />
             3. Answer the subsequent discussion questions and write counsel for each student!
           </p>
         </div>
+
+        {/* Master Audio Track Player */}
+        <LessonAudioPlayer />
 
         {/* Dynamic Speaker Cards Player Deck */}
         <div className="grid gap-6 md:grid-cols-2 mb-8">
@@ -165,8 +169,14 @@ export default function ListeningOnePage() {
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
-                      <div className={`h-12 w-12 rounded-2xl ${speaker.avatarColor} text-white font-extrabold flex items-center justify-center text-lg shadow-sm border border-white/20 select-none`}>
-                        {speaker.name[0]}
+                      <div className={`h-12 w-12 rounded-2xl ${speaker.avatarColor} text-white font-extrabold flex items-center justify-center text-lg shadow-sm border border-white/20 select-none overflow-hidden relative`}>
+                        <img 
+                          src={`/${speaker.id}.png`} 
+                          className="absolute inset-0 h-full w-full object-cover" 
+                          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                          alt={speaker.name}
+                        />
+                        <span className="relative z-10">{speaker.name[0]}</span>
                       </div>
                       <div>
                         <h3 className="font-bold text-slate-900 text-base">{speaker.name}</h3>

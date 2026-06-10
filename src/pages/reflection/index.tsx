@@ -278,7 +278,22 @@ export default function ReflectionPage() {
                 </div>
 
                 <div className="border-t border-white/10 pt-4 mt-6 flex justify-between items-center text-[10px] text-white/50 font-mono">
-                  <span>STAMP: APPROVED B1+</span>
+                  <div className="flex items-center gap-2">
+                    <span>STAMP: APPROVED B1+</span>
+                    {/* Teen connection portraits as Passport stamps */}
+                    <div className="flex -space-x-1.5 bg-indigo-950/40 p-0.5 rounded-lg border border-white/10 shrink-0">
+                      {['zainab', 'femi', 'hanna', 'adam'].map((id) => (
+                        <div key={id} className="h-4.5 w-4.5 rounded bg-indigo-900 border border-white/20 overflow-hidden relative select-none">
+                          <img 
+                            src={`/${id}.png`} 
+                            className="absolute inset-0 h-full w-full object-cover" 
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                            alt={id}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                   <span className="text-emerald-450 font-extrabold flex items-center gap-1">
                     <CheckCircle className="h-3 w-3 text-emerald-400" />
                     <span>VERIFIED JOURNEY</span>
@@ -376,8 +391,14 @@ export default function ReflectionPage() {
                   {/* Subject PostCard */}
                   <div className="bg-white rounded-2xl p-4 border border-slate-105 shadow-sm space-y-3">
                     <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
-                      <div className={`h-8 w-8 rounded-full ${speakerSelectionObj.avatarColor} text-white font-extrabold flex items-center justify-center text-xs border border-white/20 select-none`}>
-                        {speakerSelectionObj.name[0]}
+                      <div className={`h-8 w-8 rounded-full ${speakerSelectionObj.avatarColor} text-white font-extrabold flex items-center justify-center text-xs border border-white/20 select-none overflow-hidden relative`}>
+                        <img 
+                          src={`/${speakerSelectionObj.id}.png`} 
+                          className="absolute inset-0 h-full w-full object-cover" 
+                          onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                          alt={speakerSelectionObj.name}
+                        />
+                        <span className="relative z-10">{speakerSelectionObj.name[0]}</span>
                       </div>
                       <div>
                         <strong className="text-slate-805 block">{speakerSelectionObj.name}</strong>

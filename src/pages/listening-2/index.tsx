@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from '../../components/Navbar';
+import LessonAudioPlayer from '../../components/LessonAudioPlayer';
 import { CheckSquare, ArrowLeft, ArrowRight, Save, Play, Square, Volume2, Check, X, Award, Smile } from 'lucide-react';
 import { SPEAKERS, QUIZ_QUESTIONS } from '../../data';
 import { speakText, stopSpeaking } from '../../utils/audioHelper';
@@ -197,13 +198,21 @@ export default function ListeningTwoPage() {
         )}
 
         {/* Quiz Canvas */}
+        {!quizCompleted && <LessonAudioPlayer />}
+
         {!quizCompleted ? (
           <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden mb-8">
             {/* Header: current speaker profile bar */}
             <div className={`p-6 border-b border-slate-100 flex items-center justify-between gap-4 text-white bg-gradient-to-r from-sky-600 to-indigo-700`}>
               <div className="flex items-center gap-4">
-                <div className={`h-11 w-11 rounded-xl bg-white/10 text-white font-extrabold flex items-center justify-center text-sm shadow-inner border border-white/20 select-none`}>
-                  {speakerOfQ.name[0]}
+                <div className={`h-11 w-11 rounded-xl bg-white/10 text-white font-extrabold flex items-center justify-center text-sm shadow-inner border border-white/20 select-none overflow-hidden relative`}>
+                  <img 
+                    src={`/${speakerOfQ.id}.png`} 
+                    className="absolute inset-0 h-full w-full object-cover" 
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    alt={speakerOfQ.name}
+                  />
+                  <span className="relative z-10">{speakerOfQ.name[0]}</span>
                 </div>
                 <div>
                   <h3 className="font-bold text-sm tracking-wide uppercase text-sky-200 font-sans">
